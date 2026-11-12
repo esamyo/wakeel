@@ -1,0 +1,43 @@
+{
+  "name": "wakeel",
+  "version": "1.5.0",
+  "description": "Wakeel is a local MCP server that lets Claude delegate tasks to DeepSeek Harness (DSH) as headless background jobs, with roles, sandbox-enforced permissions, resilience and a privacy-safe cost ledger.",
+  "type": "module",
+  "main": "src/server.mjs",
+  "bin": {
+    "wakeel": "src/server.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node test/test-ideas.mjs && node test/test-guards.mjs && node test/test-metrics.mjs && node test/test-cost.mjs && node test/test-roles.mjs && node test/test-resilience.mjs",
+    "test:guards": "node test/test-guards.mjs",
+    "test:ideas": "node test/test-ideas.mjs",
+    "test:metrics": "node test/test-metrics.mjs",
+    "test:cost": "node test/test-cost.mjs",
+    "test:roles": "node test/test-roles.mjs",
+    "test:resilience": "node test/test-resilience.mjs",
+    "watchdog": "node src/wakeel-watchdog.mjs",
+    "backfill": "node src/ledger-backfill.mjs",
+    "privacy": "node tools/privacy-scan.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/esamyo/wakeel"
+  },
+  "author": "esamyo",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "claude",
+    "deepseek",
+    "dsh",
+    "background-jobs",
+    "windows"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

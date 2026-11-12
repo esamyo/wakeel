@@ -1,0 +1,29 @@
+{
+  "_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "_units": "USD per 1,000,000 tokens. cache_write is billed at the input rate.",
+  "_peak_rule": "UTC. weekdays use ISO numbers (1 = Monday ... 7 = Sunday). windows are half-open [start, end): 01:00 <= t < 04:00 and 06:00 <= t < 10:00. Everything else is off-peak. A job's whole cost uses the rate of its started_at (or created_at) instant.",
+  "_local_currency": "Optional second currency for the ledger and tool payloads. Set enabled=false to report USD only. The example below uses the Saudi riyal at its long-standing peg.",
+  "local_currency": {
+    "code": "SAR",
+    "usd_rate": 3.75,
+    "enabled": true
+  },
+  "peak_hours": {
+    "timezone": "UTC",
+    "weekdays": [1, 2, 3, 4, 5],
+    "windows": [
+      { "start": "01:00", "end": "04:00" },
+      { "start": "06:00", "end": "10:00" }
+    ]
+  },
+  "models": {
+    "deepseek-flash": {
+      "off_peak": { "cache_hit": 0.003, "input": 0.15, "output": 0.6 },
+      "peak": { "cache_hit": 0.006, "input": 0.3, "output": 1.2 }
+    },
+    "deepseek-v4-pro": {
+      "off_peak": { "cache_hit": 0.022, "input": 0.66, "output": 1.98 },
+      "peak": { "cache_hit": 0.044, "input": 1.32, "output": 3.96 }
+    }
+  }
+}

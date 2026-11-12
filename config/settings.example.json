@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "notify": {
+    "windows": true,
+    "telegram": false,
+    "telegram_command": "",
+    "telegram_args": [
+      "send",
+      "--target",
+      "<chat-id>",
+      "--text",
+      "{text}"
+    ],
+    "command_cwd": ""
+  },
+  "watchdog": {
+    "resume_limit": 3,
+    "network_resume_window_minutes": 120,
+    "poll_minutes": 5,
+    "max_concurrent": 3
+  }
+}
