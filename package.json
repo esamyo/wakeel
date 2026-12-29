@@ -1,6 +1,6 @@
 {
   "name": "wakeel",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Wakeel is a local MCP server that lets Claude delegate tasks to DeepSeek Harness (DSH) as headless background jobs, with roles, sandbox-enforced permissions, resilience and a privacy-safe cost ledger.",
   "type": "module",
   "main": "src/server.mjs",
