@@ -75,6 +75,41 @@ node src/server.mjs
 [`docs/setup-windows.md`](docs/setup-windows.md) للتفاصيل، والإشعارات الاختيارية،
 والمراقب.
 
+## مثال استخدام
+
+مسار قصير من ثلاث خطوات: كلود يبدأ مهمة خلفية، يتابعها، ثم يقرأ النتيجة
+ويسجّل الحكم. التكليف ومعرّف المهمة هنا أمثلة بديلة.
+
+```text
+١. ابدأ المهمة (DeepSeek ينفّذها في الخلفية)
+
+dsh_start({
+  "task": "لخّص ملفات CSV في المجلد ./data في تقرير Markdown واحد.",
+  "role": "researcher",
+  "title": "ملخص البيانات"
+})
+-> { "id": "job_1234abcd", "status": "running", ... }
+
+٢. تابع التقدّم حتى تنتهي
+
+dsh_status({ "job_id": "job_1234abcd" })
+-> { "status": "running", "progress": { "turn": 3, "step": "summarize",
+     "current_tool": "read_file", "tool_calls": 7, "tokens": 4200 } }
+
+(مرّر wait_seconds إلى dsh_start للانتظار حتى 120 ثانية واستلام النتيجة في
+النداء نفسه إن انتهت المهمة خلال المدة.)
+
+٣. اقرأ النتيجة وسجّل الحكم
+
+dsh_result({ "job_id": "job_1234abcd" })
+-> { "status": "succeeded", "result": "...", "result_path": "...\result.md" }
+
+dsh_review({ "job_id": "job_1234abcd", "verdict": "accepted" })
+```
+
+«وكيل» لا يقبل مهمة تلقائيًا؛ الحكم `accepted` أو `rework` أو `rejected` يسجّله
+المدير دائمًا بعد قراءة الأدلة.
+
 ## الأدوات
 
 | الأداة | وظيفتها |

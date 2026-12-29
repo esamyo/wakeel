@@ -77,6 +77,41 @@ Close Claude Desktop completely and reopen it after changing the file. See
 [`docs/setup-windows.md`](docs/setup-windows.md) for the full setup, optional
 notifications and the watchdog.
 
+## Example session
+
+A short three-step flow: Claude starts a background job, watches it, then reads
+the result and records a verdict. The task and job id are placeholders.
+
+```text
+1. Start the job (DeepSeek runs it in the background)
+
+dsh_start({
+  "task": "Summarize every CSV file in ./data into one markdown report.",
+  "role": "researcher",
+  "title": "Data summary"
+})
+-> { "id": "job_1234abcd", "status": "running", ... }
+
+2. Follow progress until it finishes
+
+dsh_status({ "job_id": "job_1234abcd" })
+-> { "status": "running", "progress": { "turn": 3, "step": "summarize",
+     "current_tool": "read_file", "tool_calls": 7, "tokens": 4200 } }
+
+(Pass wait_seconds to dsh_start to block up to 120 seconds and get the
+result payload in the same call when the job finishes in time.)
+
+3. Read the result and record the verdict
+
+dsh_result({ "job_id": "job_1234abcd" })
+-> { "status": "succeeded", "result": "...", "result_path": "...\result.md" }
+
+dsh_review({ "job_id": "job_1234abcd", "verdict": "accepted" })
+```
+
+Wakeel never accepts a job on its own: the `accepted`, `rework` or `rejected`
+verdict is always recorded by the manager after reading the evidence.
+
 ## Tools
 
 | Tool | What it does |
