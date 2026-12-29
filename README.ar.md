@@ -172,7 +172,10 @@ npm run privacy
 
 ## الترخيص
 
-MIT. راجع [LICENSE](LICENSE).
+«وكيل» مجاني ومفتوح المصدر للأفراد تحت [رخصة PolyForm Noncommercial 1.0.0](LICENSE).
+والاستخدام التجاري يحتاج ترخيصًا تجاريًا من esamyo — افتح تذكرة في
+<https://github.com/esamyo/wakeel/issues> أو تواصل مع [@esamyo](https://github.com/esamyo) على GitHub.
+راجع [COMMERCIAL.md](COMMERCIAL.md) و[NOTICE.md](NOTICE.md).
 
 ---
 

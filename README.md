@@ -176,7 +176,10 @@ named pipes.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Wakeel is free and open source for individuals under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+Commercial use requires a commercial license from esamyo — open an issue at
+<https://github.com/esamyo/wakeel/issues> or contact [@esamyo](https://github.com/esamyo) on GitHub.
+See [COMMERCIAL.md](COMMERCIAL.md) and [NOTICE.md](NOTICE.md).
 
 ---
 
